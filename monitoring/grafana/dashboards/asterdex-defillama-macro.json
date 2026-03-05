@@ -1,0 +1,228 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "title": "Macro Bias",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {"options": {"1": {"text": "BULLISH", "color": "green"}}, "type": "value"},
+            {"options": {"0": {"text": "NEUTRAL", "color": "yellow"}}, "type": "value"},
+            {"options": {"-1": {"text": "BEARISH", "color": "red"}}, "type": "value"}
+          ],
+          "thresholds": {"mode": "absolute", "steps": [
+            {"color": "red", "value": null},
+            {"color": "yellow", "value": -0.5},
+            {"color": "green", "value": 0.5}
+          ]}
+        }
+      },
+      "targets": [{"expr": "asterdex_macro_direction", "refId": "A"}]
+    },
+    {
+      "id": 2,
+      "title": "Bias Strength",
+      "type": "gauge",
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+      "fieldConfig": {
+        "defaults": {
+          "min": 0, "max": 1,
+          "thresholds": {"mode": "absolute", "steps": [
+            {"color": "green", "value": null},
+            {"color": "yellow", "value": 0.3},
+            {"color": "red", "value": 0.6}
+          ]}
+        }
+      },
+      "targets": [{"expr": "asterdex_macro_strength", "refId": "A"}]
+    },
+    {
+      "id": 3,
+      "title": "Stablecoin Signal",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 4, "x": 12, "y": 0},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "thresholds": {"mode": "absolute", "steps": [
+            {"color": "red", "value": null},
+            {"color": "yellow", "value": -10000000},
+            {"color": "green", "value": 10000000}
+          ]}
+        }
+      },
+      "targets": [{"expr": "asterdex_stablecoin_delta_7d_avg_usd", "legendFormat": "7d avg daily mint/burn", "refId": "A"}]
+    },
+    {
+      "id": 4,
+      "title": "DEX Volume Ratio",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 4, "x": 16, "y": 0},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "x",
+          "thresholds": {"mode": "absolute", "steps": [
+            {"color": "red", "value": null},
+            {"color": "yellow", "value": 0.8},
+            {"color": "green", "value": 1.2}
+          ]}
+        }
+      },
+      "targets": [{"expr": "asterdex_dex_volume_ratio", "legendFormat": "today / 7d avg", "refId": "A"}]
+    },
+    {
+      "id": 5,
+      "title": "TVL 7d Change",
+      "type": "stat",
+      "gridPos": {"h": 4, "w": 4, "x": 20, "y": 0},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "thresholds": {"mode": "absolute", "steps": [
+            {"color": "red", "value": null},
+            {"color": "yellow", "value": -1},
+            {"color": "green", "value": 1}
+          ]}
+        }
+      },
+      "targets": [{"expr": "asterdex_defi_tvl_delta_7d_pct", "legendFormat": "7d change", "refId": "A"}]
+    },
+    {
+      "id": 10,
+      "title": "Stablecoin Supply Delta (Ethereum)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 50,
+            "gradientMode": "scheme",
+            "thresholdsStyle": {"mode": "line"}
+          },
+          "thresholds": {"mode": "absolute", "steps": [
+            {"color": "red", "value": null},
+            {"color": "green", "value": 0}
+          ]}
+        }
+      },
+      "targets": [
+        {"expr": "asterdex_stablecoin_delta_1d_usd", "legendFormat": "1d delta", "refId": "A"},
+        {"expr": "asterdex_stablecoin_delta_7d_avg_usd", "legendFormat": "7d avg", "refId": "B"}
+      ]
+    },
+    {
+      "id": 11,
+      "title": "DEX Volume",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "custom": {"fillOpacity": 20}
+        }
+      },
+      "targets": [
+        {"expr": "asterdex_dex_volume_today_usd", "legendFormat": "Today", "refId": "A"},
+        {"expr": "asterdex_dex_volume_7d_avg_usd", "legendFormat": "7d avg", "refId": "B"}
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Total DeFi TVL",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "custom": {"fillOpacity": 10, "gradientMode": "scheme"}
+        }
+      },
+      "targets": [
+        {"expr": "asterdex_defi_tvl_usd", "legendFormat": "TVL", "refId": "A"}
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Stablecoin Total Circulating (Ethereum)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 12},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "custom": {"fillOpacity": 10, "gradientMode": "scheme"}
+        }
+      },
+      "targets": [
+        {"expr": "asterdex_stablecoin_circulating_usd", "legendFormat": "Circulating", "refId": "A"}
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Macro Bias Direction Over Time",
+      "type": "timeseries",
+      "gridPos": {"h": 6, "w": 12, "x": 0, "y": 20},
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "gradientMode": "scheme",
+            "thresholdsStyle": {"mode": "area"}
+          },
+          "thresholds": {"mode": "absolute", "steps": [
+            {"color": "red", "value": null},
+            {"color": "yellow", "value": -0.5},
+            {"color": "green", "value": 0.5}
+          ]},
+          "mappings": [
+            {"options": {"1": {"text": "BULL"}}, "type": "value"},
+            {"options": {"0": {"text": "NEUTRAL"}}, "type": "value"},
+            {"options": {"-1": {"text": "BEAR"}}, "type": "value"}
+          ]
+        }
+      },
+      "targets": [
+        {"expr": "asterdex_macro_direction", "legendFormat": "Direction", "refId": "A"}
+      ]
+    },
+    {
+      "id": 15,
+      "title": "DEX Volume Ratio Over Time",
+      "type": "timeseries",
+      "gridPos": {"h": 6, "w": 12, "x": 12, "y": 20},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "x",
+          "custom": {
+            "fillOpacity": 15,
+            "thresholdsStyle": {"mode": "line+area"}
+          },
+          "thresholds": {"mode": "absolute", "steps": [
+            {"color": "red", "value": null},
+            {"color": "transparent", "value": 0.7},
+            {"color": "transparent", "value": 1.3},
+            {"color": "green", "value": 1.3}
+          ]}
+        }
+      },
+      "targets": [
+        {"expr": "asterdex_dex_volume_ratio", "legendFormat": "Vol Ratio", "refId": "A"}
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "tags": ["defillama", "macro"],
+  "templating": {"list": []},
+  "time": {"from": "now-7d", "to": "now"},
+  "title": "DeFiLlama Macro",
+  "uid": "defillama-macro"
+}

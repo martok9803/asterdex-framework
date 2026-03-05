@@ -1,0 +1,509 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "liveNow": true,
+  "panels": [
+    {
+      "type": "row",
+      "title": "Account",
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 0},
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "type": "stat",
+      "title": "Balance",
+      "gridPos": {"h": 4, "w": 4, "x": 0, "y": 1},
+      "targets": [{"expr": "asterdex_balance_usd", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 2,
+          "color": {"mode": "fixed", "fixedColor": "text"},
+          "thresholds": {"mode": "absolute", "steps": [{"color": "text", "value": null}]}
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Daily PnL",
+      "gridPos": {"h": 4, "w": 4, "x": 4, "y": 1},
+      "targets": [{"expr": "asterdex_daily_pnl_usd", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "orange", "value": -1},
+              {"color": "green", "value": 0.01}
+            ]
+          }
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "area", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Unrealized PnL",
+      "gridPos": {"h": 4, "w": 4, "x": 8, "y": 1},
+      "targets": [{"expr": "asterdex_unrealized_pnl_usd", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "yellow", "value": -0.5},
+              {"color": "green", "value": 0.01}
+            ]
+          }
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "area", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Open Positions",
+      "gridPos": {"h": 4, "w": 3, "x": 12, "y": 1},
+      "targets": [{"expr": "asterdex_open_positions", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "text", "value": null},
+              {"color": "blue", "value": 1},
+              {"color": "yellow", "value": 4}
+            ]
+          }
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Win Rate",
+      "gridPos": {"h": 4, "w": 3, "x": 15, "y": 1},
+      "targets": [{"expr": "asterdex_win_rate_pct", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "orange", "value": 40},
+              {"color": "yellow", "value": 55},
+              {"color": "green", "value": 65}
+            ]
+          }
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "area", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Profit Factor",
+      "gridPos": {"h": 4, "w": 3, "x": 18, "y": 1},
+      "targets": [{"expr": "asterdex_profit_factor", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "orange", "value": 1.0},
+              {"color": "yellow", "value": 1.5},
+              {"color": "green", "value": 2.0}
+            ]
+          }
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Margin Used",
+      "gridPos": {"h": 4, "w": 3, "x": 21, "y": 1},
+      "targets": [{"expr": "asterdex_margin_used_usd", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 100},
+              {"color": "red", "value": 200}
+            ]
+          }
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "none", "textMode": "value"}
+    },
+
+    {
+      "type": "row",
+      "title": "Equity Curve & Performance",
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 5},
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "title": "Balance & Daily PnL",
+      "gridPos": {"h": 9, "w": 14, "x": 0, "y": 6},
+      "targets": [
+        {"expr": "asterdex_balance_usd", "legendFormat": "Balance", "refId": "A"},
+        {"expr": "asterdex_daily_pnl_usd", "legendFormat": "Daily PnL", "refId": "B"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 8,
+            "pointSize": 4,
+            "showPoints": "never",
+            "axisPlacement": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byName", "options": "Balance"},
+            "properties": [
+              {"id": "color", "value": {"mode": "fixed", "fixedColor": "#73BF69"}},
+              {"id": "custom.fillOpacity", "value": 4}
+            ]
+          },
+          {
+            "matcher": {"id": "byName", "options": "Daily PnL"},
+            "properties": [
+              {"id": "color", "value": {"mode": "fixed", "fixedColor": "#FADE2A"}},
+              {"id": "custom.axisPlacement", "value": "right"},
+              {"id": "custom.fillOpacity", "value": 15},
+              {"id": "custom.drawStyle", "value": "bars"}
+            ]
+          }
+        ]
+      },
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "type": "timeseries",
+      "title": "Win Rate & Profit Factor",
+      "gridPos": {"h": 9, "w": 10, "x": 14, "y": 6},
+      "targets": [
+        {"expr": "asterdex_win_rate_pct", "legendFormat": "Win Rate %", "refId": "A"},
+        {"expr": "asterdex_profit_factor", "legendFormat": "Profit Factor", "refId": "B"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 5,
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byName", "options": "Win Rate %"},
+            "properties": [
+              {"id": "unit", "value": "percent"},
+              {"id": "min", "value": 0},
+              {"id": "max", "value": 100},
+              {"id": "color", "value": {"mode": "fixed", "fixedColor": "#8AB8FF"}},
+              {"id": "custom.axisPlacement", "value": "left"}
+            ]
+          },
+          {
+            "matcher": {"id": "byName", "options": "Profit Factor"},
+            "properties": [
+              {"id": "unit", "value": "none"},
+              {"id": "decimals", "value": 2},
+              {"id": "min", "value": 0},
+              {"id": "color", "value": {"mode": "fixed", "fixedColor": "#FF9830"}},
+              {"id": "custom.axisPlacement", "value": "right"}
+            ]
+          }
+        ]
+      },
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+
+    {
+      "type": "row",
+      "title": "Overall (All-Time)",
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 15},
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "type": "stat",
+      "title": "Net PnL (All-Time)",
+      "gridPos": {"h": 4, "w": 5, "x": 0, "y": 16},
+      "targets": [{"expr": "asterdex_overall_net_pnl_usd", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "green", "value": 0.01}
+            ]
+          }
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "background", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Realized PnL",
+      "gridPos": {"h": 4, "w": 4, "x": 5, "y": 16},
+      "targets": [{"expr": "asterdex_overall_realized_pnl_usd", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "green", "value": 0.01}
+            ]
+          }
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Total Fees",
+      "gridPos": {"h": 4, "w": 4, "x": 9, "y": 16},
+      "targets": [{"expr": "asterdex_overall_fees_usd", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 2,
+          "color": {"mode": "fixed", "fixedColor": "orange"},
+          "thresholds": {"mode": "absolute", "steps": [{"color": "orange", "value": null}]}
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Closed Trades",
+      "gridPos": {"h": 4, "w": 3, "x": 13, "y": 16},
+      "targets": [{"expr": "asterdex_overall_closed_trades_total", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "color": {"mode": "fixed", "fixedColor": "text"},
+          "thresholds": {"mode": "absolute", "steps": [{"color": "text", "value": null}]}
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Fees Today",
+      "gridPos": {"h": 4, "w": 3, "x": 16, "y": 16},
+      "targets": [{"expr": "asterdex_fees_paid_today_usd", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 2,
+          "color": {"mode": "fixed", "fixedColor": "orange"},
+          "thresholds": {"mode": "absolute", "steps": [{"color": "orange", "value": null}]}
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "none", "textMode": "value"}
+    },
+    {
+      "type": "bargauge",
+      "title": "PnL by Symbol",
+      "gridPos": {"h": 4, "w": 5, "x": 19, "y": 16},
+      "targets": [{"expr": "asterdex_symbol_net_pnl_usd", "legendFormat": "{{symbol}}", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "red", "value": null},
+              {"color": "green", "value": 0}
+            ]
+          },
+          "min": -50,
+          "max": 50
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "displayMode": "gradient", "orientation": "horizontal", "showUnfilled": true}
+    },
+    {
+      "type": "timeseries",
+      "title": "Net PnL by Symbol (Over Time)",
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 20},
+      "targets": [
+        {"expr": "asterdex_symbol_net_pnl_usd", "legendFormat": "{{symbol}}", "refId": "A"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "stacking": {"mode": "none"}
+          }
+        }
+      },
+      "options": {"legend": {"displayMode": "table", "placement": "right", "calcs": ["lastNotNull", "min", "max"]}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+
+    {
+      "type": "row",
+      "title": "Latency",
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 28},
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "title": "Decision Latency",
+      "gridPos": {"h": 7, "w": 8, "x": 0, "y": 29},
+      "targets": [
+        {"expr": "asterdex_decision_latency_p50_ms", "legendFormat": "p50", "refId": "A"},
+        {"expr": "asterdex_decision_latency_p95_ms", "legendFormat": "p95", "refId": "B"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byName", "options": "p50"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#73BF69"}}]
+          },
+          {
+            "matcher": {"id": "byName", "options": "p95"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#F2495C"}}]
+          }
+        ]
+      },
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi"}}
+    },
+    {
+      "type": "timeseries",
+      "title": "Execution Latency",
+      "gridPos": {"h": 7, "w": 8, "x": 8, "y": 29},
+      "targets": [
+        {"expr": "asterdex_exec_latency_p50_ms", "legendFormat": "p50", "refId": "A"},
+        {"expr": "asterdex_exec_latency_p95_ms", "legendFormat": "p95", "refId": "B"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byName", "options": "p50"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#73BF69"}}]
+          },
+          {
+            "matcher": {"id": "byName", "options": "p95"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#F2495C"}}]
+          }
+        ]
+      },
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi"}}
+    },
+    {
+      "type": "timeseries",
+      "title": "End-to-End Latency",
+      "gridPos": {"h": 7, "w": 8, "x": 16, "y": 29},
+      "targets": [
+        {"expr": "asterdex_end_to_end_p50_ms", "legendFormat": "p50", "refId": "A"},
+        {"expr": "asterdex_end_to_end_p95_ms", "legendFormat": "p95", "refId": "B"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byName", "options": "p50"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#73BF69"}}]
+          },
+          {
+            "matcher": {"id": "byName", "options": "p95"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#F2495C"}}]
+          }
+        ]
+      },
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi"}}
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["asterdex", "trading"],
+  "templating": {"list": []},
+  "time": {"from": "now-6h", "to": "now"},
+  "timepicker": {"refresh_intervals": ["5s", "10s", "30s", "1m", "5m"]},
+  "timezone": "Europe/Sofia",
+  "title": "AsterTrader",
+  "uid": "asterdex-live-trading",
+  "version": 3,
+  "weekStart": "monday"
+}

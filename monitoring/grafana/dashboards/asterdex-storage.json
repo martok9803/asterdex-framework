@@ -1,0 +1,230 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "type": "row",
+      "title": "Current Usage",
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 0},
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "type": "stat",
+      "title": "Total",
+      "gridPos": {"h": 4, "w": 4, "x": 0, "y": 1},
+      "targets": [{"expr": "asterdex_storage_total_bytes", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decbytes",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 524288000},
+              {"color": "red", "value": 1073741824}
+            ]
+          }
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "area", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Feeds",
+      "gridPos": {"h": 4, "w": 4, "x": 4, "y": 1},
+      "targets": [{"expr": "asterdex_storage_feeds_bytes", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decbytes",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 104857600},
+              {"color": "red", "value": 262144000}
+            ]
+          }
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "area", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Orderbook",
+      "gridPos": {"h": 4, "w": 4, "x": 8, "y": 1},
+      "targets": [{"expr": "asterdex_storage_orderbook_bytes", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decbytes",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 104857600},
+              {"color": "red", "value": 262144000}
+            ]
+          }
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "area", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Candles",
+      "gridPos": {"h": 4, "w": 4, "x": 12, "y": 1},
+      "targets": [{"expr": "asterdex_storage_candles_bytes", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decbytes",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {"color": "green", "value": null},
+              {"color": "yellow", "value": 52428800}
+            ]
+          }
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "area", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Decisions",
+      "gridPos": {"h": 4, "w": 4, "x": 16, "y": 1},
+      "targets": [{"expr": "asterdex_storage_decisions_bytes", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decbytes",
+          "decimals": 1,
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "yellow", "value": 52428800}]}
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "area", "textMode": "value"}
+    },
+    {
+      "type": "stat",
+      "title": "Trades",
+      "gridPos": {"h": 4, "w": 4, "x": 20, "y": 1},
+      "targets": [{"expr": "asterdex_storage_trades_bytes", "refId": "A"}],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decbytes",
+          "decimals": 1,
+          "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}]}
+        }
+      },
+      "options": {"reduceOptions": {"calcs": ["lastNotNull"]}, "colorMode": "value", "graphMode": "none", "textMode": "value"}
+    },
+
+    {
+      "type": "row",
+      "title": "Growth",
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 5},
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "title": "Storage by Directory",
+      "gridPos": {"h": 10, "w": 16, "x": 0, "y": 6},
+      "targets": [
+        {"expr": "asterdex_storage_feeds_bytes / 1048576", "legendFormat": "feeds", "refId": "A"},
+        {"expr": "asterdex_storage_orderbook_bytes / 1048576", "legendFormat": "orderbook", "refId": "B"},
+        {"expr": "asterdex_storage_candles_bytes / 1048576", "legendFormat": "candles", "refId": "C"},
+        {"expr": "asterdex_storage_decisions_bytes / 1048576", "legendFormat": "decisions", "refId": "D"},
+        {"expr": "asterdex_storage_trades_bytes / 1048576", "legendFormat": "trades", "refId": "E"},
+        {"expr": "asterdex_storage_context_bytes / 1048576", "legendFormat": "context", "refId": "F"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "decmbytes",
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 15,
+            "showPoints": "never",
+            "stacking": {"mode": "normal", "group": "A"}
+          }
+        }
+      },
+      "options": {"legend": {"displayMode": "table", "placement": "right", "calcs": ["lastNotNull"]}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "type": "timeseries",
+      "title": "Growth Rate",
+      "gridPos": {"h": 10, "w": 8, "x": 16, "y": 6},
+      "targets": [
+        {"expr": "deriv(asterdex_storage_total_bytes[30m]) * 3600 / 1048576", "legendFormat": "total MB/h", "refId": "A"},
+        {"expr": "deriv(asterdex_storage_feeds_bytes[30m]) * 3600 / 1048576", "legendFormat": "feeds MB/h", "refId": "B"},
+        {"expr": "deriv(asterdex_storage_orderbook_bytes[30m]) * 3600 / 1048576", "legendFormat": "orderbook MB/h", "refId": "C"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "MBs",
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 5,
+            "showPoints": "never"
+          }
+        }
+      },
+      "options": {"legend": {"displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi"}}
+    },
+
+    {
+      "type": "row",
+      "title": "File Rotations",
+      "gridPos": {"h": 1, "w": 24, "x": 0, "y": 16},
+      "collapsed": false,
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "title": "Rotation Count by Type",
+      "gridPos": {"h": 7, "w": 24, "x": 0, "y": 17},
+      "targets": [
+        {"expr": "asterdex_file_rotations_total", "legendFormat": "{{type}}/{{file}}", "refId": "A"}
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 50,
+            "showPoints": "never",
+            "stacking": {"mode": "normal"}
+          }
+        }
+      },
+      "options": {"legend": {"displayMode": "table", "placement": "right", "calcs": ["lastNotNull"]}, "tooltip": {"mode": "multi"}}
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["asterdex", "storage"],
+  "templating": {"list": []},
+  "time": {"from": "now-24h", "to": "now"},
+  "timepicker": {},
+  "timezone": "Europe/Sofia",
+  "title": "AsterTrader Storage",
+  "uid": "asterdex-storage",
+  "version": 2,
+  "weekStart": "monday"
+}
